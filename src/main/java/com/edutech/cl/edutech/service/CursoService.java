@@ -11,16 +11,16 @@ import java.util.List;
 @Service
 @Transactional
 public class CursoService {
-    
+
     @Autowired
     private CursoRepository cursoRepository;
 
-    public List<Curso> findall() {
+    public List<Curso> findAll() { // Corrección: "findall" → "findAll"
         return cursoRepository.findAll();
     }
 
-    public Curso FIndById(Integer id) {
-        return cursoRepository.findById(id).get();
+    public Curso findById(Integer id) { // Corrección: "FIndById" → "findById"
+        return cursoRepository.findById(id).orElse(null); // Mejor práctica para evitar excepción
     }
 
     public Curso save(Curso curso) {
@@ -30,5 +30,4 @@ public class CursoService {
     public void delete(Integer id) {
         cursoRepository.deleteById(id);
     }
-
 }
