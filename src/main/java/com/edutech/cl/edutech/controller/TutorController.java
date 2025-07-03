@@ -1,29 +1,39 @@
-package com.edutech.cl.edutech.controller;
+package com.edutech.cl.edutech.model;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import lombok.Data;
 
-import java.util.ArrayList;
-import java.util.List;
+@Entity
+@Table (name = "Tutor")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Tutor {
 
-@RestController
-public class TutorController {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    private final List<String> tutores = new ArrayList<>(List.of("Tutor 1", "Tutor 2", "Tutor 3"));
+    @Column(unique = true, length = 13, nullable = false)
+    private String run;
 
-    @GetMapping("/tutores")
-    public List<String> getTutores() {
-        return tutores;
-    }
+    @Column(nullable = false)
+    private String nombre;
 
-    @PostMapping("/tutores")
-    public String agregarTutor(@RequestBody String nuevoTutor) {
-        tutores.add(nuevoTutor);
-        return "Tutor agregado: " + nuevoTutor;
+    @Column(nullable = false)
+    private String apellidos;
 
-    ///
+    @Column(nullable = false)
+    private String curso;
 
-    }
+    @Column(nullable = false)
+    private Integer nivel;
+
 }
