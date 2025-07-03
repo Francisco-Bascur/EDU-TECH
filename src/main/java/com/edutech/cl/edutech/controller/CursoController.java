@@ -5,14 +5,7 @@ import com.edutech.cl.edutech.service.CursoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,7 +18,7 @@ public class CursoController {
 
     @GetMapping
     public ResponseEntity<List<Curso>> listar() {
-        List<Curso> cursos = cursoService.findall();
+        List<Curso> cursos = cursoService.findAll(); // ✅ Corregido
         if (cursos.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -39,11 +32,11 @@ public class CursoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Curso> buscar(@PathVariable Integer id){
-        try{
-            Curso curso = cursoService.FIndById(id);
+    public ResponseEntity<Curso> buscar(@PathVariable Integer id) {
+        try {
+            Curso curso = cursoService.findById(id); // ✅ Corregido
             return ResponseEntity.ok(curso);
-        } catch ( Exception e ) {
+        } catch (Exception e) {
             return ResponseEntity.notFound().build();
         }
     }
@@ -51,17 +44,17 @@ public class CursoController {
     @PutMapping("/{id}")
     public ResponseEntity<Curso> actualizar(@PathVariable Integer id, @RequestBody Curso curso) {
         try {
-            Curso cur = cursoService.FIndById(id);
+            Curso cur = cursoService.findById(id); // ✅ Corregido
             cur.setId(id);
             cur.setDescripcion(curso.getDescripcion());
             cur.setNombre(curso.getNombre());
             cur.setDiasTotales(curso.getDiasTotales());
-            cur.setTotalAlumnos(cur.getTotalAlumnos());
+            cur.setTotalAlumnos(curso.getTotalAlumnos());
             cur.setTutor(curso.getTutor());
 
-            cursoService.save(cur);
-            return ResponseEntity.ok(curso);
-        } catch ( Exception e ) {
+            Curso cursoActualizado = cursoService.save(cur);
+            return ResponseEntity.ok(cursoActualizado);
+        } catch (Exception e) {
             return ResponseEntity.notFound().build();
         }
     }
@@ -69,9 +62,9 @@ public class CursoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Integer id) {
         try {
-            cursoService.delete(id);
+            cursoService.deleteById(id); //
             return ResponseEntity.noContent().build();
-        } catch ( Exception e ) {
+        } catch (Exception e) {
             return ResponseEntity.notFound().build();
         }
     }

@@ -1,4 +1,9 @@
 package com.edutech.cl.edutech.repository;
 
-public interface CursoRepository {
+import com.edutech.cl.edutech.model.Curso;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CursoRepository extends JpaRepository<Curso, Integer> {
 }
