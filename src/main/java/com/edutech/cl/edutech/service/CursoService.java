@@ -1,5 +1,7 @@
 package com.edutech.cl.edutech.service;
 
+
+
 import com.edutech.cl.edutech.model.Curso;
 import com.edutech.cl.edutech.repository.CursoRepository;
 import jakarta.transaction.Transactional;
@@ -15,12 +17,12 @@ public class CursoService {
     @Autowired
     private CursoRepository cursoRepository;
 
-    public List<Curso> findAll() { // Corrección: "findall" → "findAll"
+    public List<Curso> findall() {
         return cursoRepository.findAll();
     }
 
-    public Curso findById(Integer id) { // Corrección: "FIndById" → "findById"
-        return cursoRepository.findById(id).orElse(null); // Mejor práctica para evitar excepción
+    public Curso FIndById(Integer id) {
+        return cursoRepository.findById(id).get();
     }
 
     public Curso save(Curso curso) {
@@ -30,4 +32,5 @@ public class CursoService {
     public void delete(Integer id) {
         cursoRepository.deleteById(id);
     }
+
 }
