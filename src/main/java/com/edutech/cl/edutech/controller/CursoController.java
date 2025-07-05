@@ -18,7 +18,7 @@ public class CursoController {
 
     @GetMapping
     public ResponseEntity<List<Curso>> listar() {
-        List<Curso> cursos = cursoService.findAll(); // ✅ Corregido
+        List<Curso> cursos = cursoService.findAll(); //
         if (cursos.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -34,7 +34,7 @@ public class CursoController {
     @GetMapping("/{id}")
     public ResponseEntity<Curso> buscar(@PathVariable Integer id) {
         try {
-            Curso curso = cursoService.findById(id); // ✅ Corregido
+            Curso curso = cursoService.findById(id); //
             return ResponseEntity.ok(curso);
         } catch (Exception e) {
             return ResponseEntity.notFound().build();
@@ -44,7 +44,7 @@ public class CursoController {
     @PutMapping("/{id}")
     public ResponseEntity<Curso> actualizar(@PathVariable Integer id, @RequestBody Curso curso) {
         try {
-            Curso cur = cursoService.findById(id); // ✅ Corregido
+            Curso cur = cursoService.findById(id); //
             cur.setId(id);
             cur.setDescripcion(curso.getDescripcion());
             cur.setNombre(curso.getNombre());

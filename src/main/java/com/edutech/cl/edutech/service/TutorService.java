@@ -26,11 +26,11 @@ public class TutorService {
     }
 
     public Tutor findById(Integer id) {
-        return tutorRepository.findById(id)
+        return tutorRepository.findById(1L)
                 .orElseThrow(() -> new RuntimeException("Tutor no Encontrado"));
     }
 
     public void deleteById(Integer id) {
-        tutorRepository.deleteById(id);
+        tutorRepository.deleteById(1L);
     }
 }
