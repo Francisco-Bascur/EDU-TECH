@@ -48,7 +48,7 @@ public class AlumnoController {
             alumnoExistente.setRun(alumno.getRun());
             alumnoExistente.setFechaNacimiento(alumno.getFechaNacimiento());
             alumnoExistente.setEmail(alumno.getEmail());
-            alumnoExistente.setContraseña(alumno.getContraseña());
+            alumnoExistente.setContrasena(alumno.getContrasena());
 
             Alumno alumnoActualizado = alumnoService.save(alumnoExistente);
             return ResponseEntity.ok(alumnoActualizado);

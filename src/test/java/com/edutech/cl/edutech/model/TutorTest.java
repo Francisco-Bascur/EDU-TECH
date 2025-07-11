@@ -2,11 +2,12 @@ package com.edutech.cl.edutech.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Tests para la entidad Tutor")
+
+
 class TutorTest {
 
     private Tutor tutor;
@@ -15,15 +16,14 @@ class TutorTest {
     void setUp() {
         tutor = Tutor.builder()
                 .id(1L)
-                .nombre("Francisco")
-                .apellido("Alejandro")
+                .nombre("pablod")
+                .apellido("roko")
                 .especialidad("Matemáticas")
                 .email("francisco@edutech.com")
                 .build();
     }
 
     @Test
-    @DisplayName("Debería crear un tutor usando el builder")
     void deberiaCrearTutorUsandoBuilder() {
 
         Tutor nuevoTutor = Tutor.builder()
@@ -43,7 +43,7 @@ class TutorTest {
     }
 
     @Test
-    @DisplayName("Debería crear tutor con constructor con parámetros id y nombre")
+
     void deberiaCrearTutorConConstructorIdNombre() {
 
         Tutor tutorSimple = new Tutor(2L, "Pedro");
@@ -57,7 +57,7 @@ class TutorTest {
     }
 
     @Test
-    @DisplayName("Debería permitir modificar la especialidad del tutor")
+
     void deberiaPermitirModificarEspecialidad() {
 
         String nuevaEspecialidad = "Física";
@@ -70,7 +70,7 @@ class TutorTest {
     }
 
     @Test
-    @DisplayName("Debería permitir modificar el email del tutor")
+
     void deberiaPermitirModificarEmail() {
 
         String nuevoEmail = "nuevo.email@edutech.com";
@@ -83,7 +83,7 @@ class TutorTest {
     }
 
     @Test
-    @DisplayName("Debería crear tutor con constructor vacío")
+
     void deberiaCrearTutorConConstructorVacio() {
 
         Tutor tutorVacio = new Tutor();
@@ -100,7 +100,7 @@ class TutorTest {
 
 
     @Test
-    @DisplayName("Debería validar getters y setters")
+
     void deberiaValidarGettersYSetters() {
 
         Tutor nuevoTutor = new Tutor();
@@ -126,8 +126,8 @@ class TutorTest {
     }
 
     @Test
-    @DisplayName("Debería validar que el builder funciona correctamente")
-    void deberiaValidarBuilderCompleto() {
+
+    void Deberia_ValidarBuilderCompleto() {
 
         Tutor tutorBuilder = Tutor.builder()
                 .id(5L)

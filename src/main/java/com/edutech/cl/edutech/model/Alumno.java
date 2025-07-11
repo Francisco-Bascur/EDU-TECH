@@ -42,5 +42,5 @@ public class Alumno {
     private String email;
 
     @Column(nullable = false, length=30)
-    private String contraseña;  
+    private String contrasena;
 }
