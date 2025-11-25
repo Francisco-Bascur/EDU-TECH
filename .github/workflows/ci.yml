@@ -35,12 +35,14 @@ jobs:
       # Análisis de seguridad con Snyk
       - name: Snyk Security Scan
         uses: snyk/actions/maven@master
+        continue-on-error: false
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-          JAVA_HOME: ${{ steps.setup-java.outputs.java-home }}
         with:
           command: test
           args: --all-projects --severity-threshold=medium
+
+
 
       # Construir imagen Docker
       - name: Construir imagen Docker
