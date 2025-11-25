@@ -11,26 +11,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Descargar el código del repo
-    - name: Checkout code
-      uses: actions/checkout@v4
+      # - Descargar el código del repositorio
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    # 2. Configurar Java 21 (Temurin)
-    - name: Set up JDK 21
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: 21
-        cache: maven
+      # - Configurar Java 21- temurin
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 21
+          cache: maven
 
-    # 3. Ejecutar tests
-    - name: Ejecutar tests
-      run: mvn -B clean test
+      # - Ejecutar tests Junit
+      - name: Ejecutar tests
+        run: mvn -B clean test
 
-    # 4. Compilar JAR sin tests
-    - name: Compilar JAR
-      run: mvn -B clean package -DskipTests
+      # - Compilar JAR sin tests
+      - name: Compilar JAR
+        run: mvn -B clean package -DskipTests
 
-    # 5. Construir imagen Docker
-    - name: Construir imagen Docker
-      run: docker build -t edu-tech-edutech-app .
+      # - Análisis de seguridad con Snyk
+      - name: Snyk Security Scan
+        uses: snyk/actions/maven@master
+        with:
+          command: test
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      # -Construir imagen Docker
+      - name: Construir imagen Docker
+        run: docker build -t edu-tech-edutech-app .
