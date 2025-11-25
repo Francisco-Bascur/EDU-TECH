@@ -24,11 +24,11 @@ class AlumnoTest {
 
         // Act & Assert
         assertEquals(1, alumno.getId());
-        assertEquals("miel", alumno.getNombre());
-        assertEquals("cascada", alumno.getApellido());
+        assertEquals("Alejandro ", alumno.getNombre());
+        assertEquals("ORELLANA", alumno.getApellido());
         assertEquals("12345678-9", alumno.getRun());
         assertEquals(fechaNacimiento, alumno.getFechaNacimiento());
-        assertEquals("camila@example.com", alumno.getEmail());
+        assertEquals("ALEEEEEEEEEE@example.com", alumno.getEmail());
         assertEquals("contrasenaSegura", alumno.getContrasena());
     }
 
@@ -45,7 +45,7 @@ class AlumnoTest {
         alumno.setRun("98765432-1");
         alumno.setFechaNacimiento(fechaNacimiento);
         alumno.setEmail("camila@example.com");
-        alumno.setContraseña("claveSegura");
+        alumno.setContrasena("claveSegura");
 
         // Assert
         assertEquals(2, alumno.getId());
@@ -54,6 +54,6 @@ class AlumnoTest {
         assertEquals("98765432-1", alumno.getRun());
         assertEquals(fechaNacimiento, alumno.getFechaNacimiento());
         assertEquals("camila@example.com", alumno.getEmail());
-        assertEquals("claveSegura", alumno.getContraseña());
+        assertEquals("claveSegura", alumno.getContrasena());
     }
 }

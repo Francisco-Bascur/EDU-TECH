@@ -1,0 +1,11 @@
+
+
+services:
+  edutech-app:
+    build: .
+    container_name: edutech-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
