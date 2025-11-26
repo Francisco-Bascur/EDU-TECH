@@ -40,7 +40,7 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           command: test
-          args: --all-projects --severity-threshold=medium
+          args: --file=pom.xml --severity-threshold=medium
 
         # analisis de calidad con sonar cloud
 
