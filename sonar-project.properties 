@@ -1,0 +1,10 @@
+sonar.organization=franciscobascurarevalo
+sonar.projectKey=Francisco-Bascur_EDU-TECH
+
+sonar.host.url=https://sonarcloud.io
+
+sonar.sources=src/main/java
+sonar.tests=src/test/java
+sonar.java.binaries=target/classes
+
+sonar.qualitygate.wait=true

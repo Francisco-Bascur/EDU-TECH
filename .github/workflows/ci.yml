@@ -42,8 +42,40 @@ jobs:
           command: test
           args: --all-projects --severity-threshold=medium
 
+        # analisis de calidad con sonar cloud
+
+      - name: Analizar código con SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+            args: >
+              -Dsonar.projectKey=Francisco-Bascur_EDU-TECH
+              -Dsonar.organization=franciscobascurarevalo
+              -Dsonar.qualitygate.wait=true
+
+
+
+
+
+
 
 
       # Construir imagen Docker
       - name: Construir imagen Docker
         run: docker build -t edu-tech-edutech-app .
+
+      # despliegue automatico entorno simulado
+
+      - name: Desplegar con docker Compose entorno simulado
+        if: github.ref == 'refs/heads/main'
+        run: |
+          docker compose -f docker-compose.yml up -d --build
+          
+
+      #  mostrar contenedores ejecutandose
+
+      -  name: ver contenedores
+         if: github.ref == 'refs/heads/main'
+         run: docker ps
