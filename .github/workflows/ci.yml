@@ -1,4 +1,4 @@
-name: CI edutech
+name: CI edutechd
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Descargar el código del repositorio
+      # .....Descargar el código del repositorio
       - name: Checkout code
         uses: actions/checkout@v4
 

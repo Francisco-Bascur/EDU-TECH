@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edutech-deployment
+  labels:
+    app: edutech
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edutech
+  template:
+    metadata:
+      labels:
+        app: edutech
+    spec:
+      containers:
+        - name: edutech
+          image: edutech-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "default"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edutech-service
+spec:
+  selector:
+    app: edutech
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+
+
